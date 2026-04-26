@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+     
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 10px 20px;
+            border-bottom: 2px solid #000;
+        }
+
+        .logo {
+            width: 120px; /* Adjust as needed */
+            height: auto;
+        }
+
+        .company-info {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .company-info strong {
+            font-size: 18px;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .report-table, .report-table th, .report-table td {
+            border: 1px solid black;
+        }
+
+        .report-table th, .report-table td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        .bold-text {
+            font-weight: bold;
+        }
+
+        .center-text {
+            text-align: center;
+        }
+
+        .right-text {
+            text-align: right;
+        }
+
+        .header {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        #customers {
+            font-family: Arial, Helvetica, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        #customers th, #customers td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            font-size: 11px;
+        }
+
+        #customers tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        #customers tr:hover {
+            background-color: #ddd;
+        }
+
+        #customers th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: left;
+            color: black;
+        }
+        #customers .thead {
+           font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="banner">
+<img src="upload/banner.png" style="width: 1032px; height: 70px;" alt="Header Image">
+   
+</div>
+<table id="customers" class="table dt-responsive nowrap w-100" style="margin-top: 1px;">
+   <td style="font-size: 14px; float: center;"> <center>Batalaale Beach System</center></td>
+</table>
+
+<p style="font-size: 15px; float: right; margin-top: 3px;;"> Printed Date: {{ date("d F Y") }} 
+</p>
+<p style="font-size: 15px; float: left; margin-top: 3px;;"> From: {{ \Carbon\Carbon::parse($start_date)->format(' d M Y') }} <br> To: {{ \Carbon\Carbon::parse($end_date)->format(' d M Y') }}
+</p>
+
+
+<hr style="margin-top: 11mm;">
+                           
+
+                         <table id="customers">
+    <tr style="font-weight: bold;">
+        <td colspan="2" style="text-align: center; font-size: 14px;">Visitors Report</td>
+    </tr>
+
+ 
+
+        <tr>
+            <td colspan="2" style="padding: 5px 10px;">
+                <table width="100%" style="border-collapse: collapse; margin-top: 5px;">
+                    <thead>
+                        <tr style="background-color: #f2f2f2;">
+                            <th style="border: 1px solid #ccc; padding: 4px;">SL</th>
+                            <th style="border: 1px solid #ccc; padding: 4px;"> City Name</th>
+                            <th style="border: 1px solid #ccc; padding: 4px;">Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach($report as $key=> $item)
+                            <tr>
+                                <td style="border: 1px solid #ccc; padding: 4px;">{{$key+1}}</td>
+                                <td style="border: 1px solid #ccc; padding: 4px;">{{$item->city_name}}</td>
+                                <td style="border: 1px solid #ccc; padding: 4px;"> {{ \Carbon\Carbon::parse($item->created_at)->format('D, d M Y') }}</td>
+                            </tr>
+                            @endforeach
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+</table>
+
+
+                          
+
+</body>
+</html>
